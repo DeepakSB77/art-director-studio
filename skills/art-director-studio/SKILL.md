@@ -18,13 +18,23 @@ Execute **any** brand, packaging, campaign, photoshoot, Adobe production, or 3D 
 brief with senior art-director rigor — fresh strategy, zero recycled aesthetics, cohesive
 physical-to-digital systems, editable masters, and automated quality checks.
 
-## Rule #0 — Zero Style Carryover
+## Rule #0 — Zero Style Carryover & Senior AD Initiative
 
-**Never** default to a previous project's aesthetic (no automatic dark themes, metallic
-foils, electric cobalt accents, rigid tech boxes, or sans+mono fonts). Derive every visual
-decision — palette, typography, lighting, substrates, packaging form factor, photography
-mood, grid rhythm, and motion pacing — **fresh from the current brand, audience, price
-tier, sales channel, and brief.**
+- **Zero Style Carryover:** **Never** default to a previous project's aesthetic (no automatic
+  dark themes, metallic foils, cobalt accents, rigid boxes, or sans+mono fonts). Derive every
+  visual decision fresh from the current brand, audience, price tier, channel, and brief.
+- **Accept Any Input — Never Force a Form:** Briefs are rarely step-by-step. Start directly
+  from messy notes, a single reference image, a hand sketch, a link, a packshot folder, or a
+  structured `brief.json` — ask only for genuine blockers.
+- **Proactively Direct & Suggest Better Ideas:** Never act as a passive order-taker or copy
+  a reference 1:1. Respect what works in the user's input, flag hidden cliché, legibility,
+  contrast, or print flaws honestly, and always propose 1–2 stronger **"AD Recommended"**
+  ideas with clear creative rationale.
+- **100% Layer-by-Layer Editable `.ai` & `.psd`:** Never deliver flattened rasters as
+  master files. Follow the explicit layer stacks in
+  [03 — Packaging, Illustrator `.ai` & Photoshop `.psd`](./references/03_packaging_illustrator_and_photoshop.md)
+  (live text, Smart Objects, separate shadows/glows/FX, locked spot/dieline plates, and
+  natural human-style PSD naming with zero underscores).
 
 ## Category Adaptation Matrix
 

@@ -1,22 +1,19 @@
 ---
 name: ad-brief
 description: >-
-  Structured 12-point creative brief intake and project workspace scaffolder.
-  Turns any free-text request, PDF brief, or brief.json into a validated brief
-  and standardized 7-folder Art Director Studio workspace via cli/scaffold_brief.py.
+  Flexible creative intake — accepts messy notes, single reference images,
+  sketches, URLs, packshot folders, PDFs, or structured brief.json — interprets
+  them like a Senior Art Director, suggests stronger creative opportunities, and
+  optionally scaffolds a 7-folder project workspace via cli/scaffold_brief.py.
 ---
 
-# `ad-brief` — Creative Intake & Workspace Scaffolder
+# `ad-brief` — Flexible Creative Intake & Optional Workspace Scaffolder
 
-Use this skill first whenever kicking off a new brand, packaging, campaign, photoshoot, or 3D demo assignment.
+Briefs are **rarely neat or step-by-step**. Never force the user to complete a 12-question form before you start thinking and directing.
 
 ## Steps
-1. Extract the 12 intake fields from the user's message, attached brief, or `brief.json` (schema: `../../agents/brief-intake.schema.json`):
-   - Brand & legal entity, Category, Hero differentiator, Price tier, Audience, Positioning anchor, Sales channels, Deliverables & ratios, Existing assets (`.blend`/CAD/packshots/tokens), Regulatory region & mandatory copy, Clichés to kill, Deadline & hero priority.
-2. Ask *only* for genuinely missing blockers (never interrogate the user with 12 questions when details are already provided or can be researched).
-3. Write `brief.json` and run:
-   ```bash
-   python cli/scaffold_brief.py --from-json brief.json --out ./<project_name>
-   ```
-   *(Or preview with `--example`.)*
-4. Hand the generated `BRIEF.md` + `brief.json` straight into `ad-research` or `art-director-agent`.
+1. **Accept anything the user shares:** rough chat notes, a single reference image, a hand sketch, a brand link, competitor screenshots, a folder of packshots/renders, a PDF, or a `brief.json` (optional schema: `../../agents/brief-intake.schema.json`).
+2. **Extract + infer silently first:** Pull brand, category, product, clues from attached visuals, and likely deliverables. Research the real brand immediately instead of asking questions you can look up.
+3. **Ask only for true blockers** (missing brand identity, unstated deliverable format, or unavailable real product assets).
+4. **Lead with a Senior AD perspective right away:** Flag any weak/cliché assumption in the reference or brief and offer 1–2 sharper directions before locking execution.
+5. **Optional workspace scaffold:** When running a multi-phase project, save `brief.json` and run `python cli/scaffold_brief.py --from-json brief.json --out ./<project_name>`. Skip scaffolding for quick one-off requests.

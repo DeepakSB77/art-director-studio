@@ -22,16 +22,31 @@ not habit:
   `0.30 mm` clear PET, barrier pitch `P = 2.40 mm`, clear slit `0.48 mm` (20%), opaque
   barrier `1.92 mm` (80%), 5 interlaced phases — kept **modular** so mass retail can drop it.
 
-## 2. Native Adobe Illustrator (`.ai` / `.pdf`) Production Pipeline
+## 2. Native Adobe Illustrator (`.ai` / `.pdf`) — Layer-by-Layer Editable Stack
+
+**Never** ship a flattened raster or outlined-text master as an `.ai` file. Build every
+packaging master with **multi-artboard separation** (`AB1` Outer Wrap/Label, `AB2`
+Inside/Liner, `AB3` Insert Tray/Inner, `AB4` Optional Outer Sleeve) and this exact
+**top-to-bottom editable layer stack**:
+
+```text
+TOP ──► 07  DIELINE_CUT              (Locked · Magenta 100% hairline · Overprint)
+        06  DIELINE_FOLD / PERF      (Locked · Cyan/Orange dashed · Overprint)
+        05  FINISH_PLATES            (Separate locked plates: SPOT_FOIL, SPOT_UV, SPOT_EMBOSS, MOIRE_BARRIER)
+        04  SPOT_BRAND & UNDERBASE   (Dedicated Pantone/Spot plate + WHITE_UNDERBASE on foil/kraft/clear)
+        03  LIVE_TYPOGRAPHY          (100% live editable TextFrames — NEVER outlined in master .ai;
+                                      explicit fallback font for currency/script glyphs like ₹/€/£)
+        02  VECTOR_GRAPHICS_&_ICONS  (Native Bezier PathItems, brand marks, 1px hairline icons,
+                                      deterministic vector EAN-13 barcode & QR matrix)
+        01  PRODUCT_ARTWORK          (Separate high-res 300 DPI transparent packshots/3D renders)
+BOT ──► 00  SUBSTRATE_&_BACKGROUND   (Separate panel fills, texture layers & 3–5 mm bleed guides)
+```
+
 - **Scale & Bleed:** Strictly `1:1 mm` with `3 mm` outer bleed (check pouch/flexo vendor specs:
   often `3–5 mm` bleed + `5 mm` safe margin inside creases/seals).
-- **Locked Named Overprint Technical Plates:**
-  - `DIELINE_CUT` (Magenta 100%, hairline, overprint)
-  - `DIELINE_FOLD` / `DIELINE_CREASE` (Cyan 100%, dashed, overprint)
-  - `DIELINE_PERF` / `DIELINE_SEAL` (Orange 100%, dashed)
-  - `SPOT_BRAND` / `PANTONE_<ID>` (Dedicated spot plate whenever vibrant brand colors
-    fall outside 4-color CMYK gamut; add **opaque white underbase** on metallic/kraft/clear film!)
-  - `SPOT_FOIL` / `SPOT_UV` / `SPOT_EMBOSS` / `MOIRE_BARRIER_INK` (finish plates as needed)
+- **Spot Ink Fidelity:** Pull vibrant out-of-gamut brand colors onto dedicated named Spot
+  plates (4-color CMYK shifts electric blues/corals muddy). Add an opaque white underbase
+  whenever printing over metallic, kraft, or transparent film.
 - **Crisp Native Vectors:** Parse SVG paths (`M/L/H/V/C/Z`) into Illustrator `PathPoint`
   Bezier curves. Generate EAN-13/UPC barcodes and QR matrices deterministically as native
   vector shapes — never blurry raster.
@@ -40,10 +55,26 @@ not habit:
 - **Sync Rule:** Whenever a logo, claim, MRP, or brand color changes, update the `.ai`
   master, re-export the Press-Ready `.pdf`, **and** regenerate matching mockups together.
 
-## 3. Multi-Artboard Adobe Photoshop (`.psd`) Campaign Pipeline
+## 3. Multi-Artboard Adobe Photoshop (`.psd`) — Layer-by-Layer Editable Stack
+
 Works for **any format or aspect ratio**: Instagram `4:5` (`1080×1350`) / `1:1` (`1080×1080`),
 Stories/Reels `9:16` (`1080×1920`), Banners/YouTube `16:9` (`1920×1080`), Amazon/Flipkart
 A+ modules, web heroes, or print OOH ratios.
+
+**Build every Artboard with this exact editable, natural human-style layer stack (top → bottom):**
+
+```text
+TOP ──► Header / Footer / Brand      (Live TextLayers at default text-content name, Smart Object Logo)
+        Dots                         (Simple group for carousel dots: Ellipse 1..N)
+        Hero Copy                    (Live editable TextLayers — named by their actual text content,
+                                      NO robotic "Headline"/"Subhead" labels, NO underscores)
+        Cards / Grid                 (Simple plain-English group when UI cards or bento grids exist:
+                                      live TextLayers + Smart Object icons + editable SOLIDFILL rects)
+        Product                      (Separate embedded Smart Objects: Product, Product left, Product right)
+        Shadows & Reflection         (Separate soft shadow & floor reflection layers under product)
+        FX / Glow / Texture          (Separate full-bleed transparent overlays placed via Plc — zero drift)
+BOT ──► BG                           (Editable SOLIDFILL or Smart Object backdrop for instant theme swaps)
+```
 
 - **Single-Doc-to-Master Assembly (5× Faster, Zero Drift, Zero Orphans):**
   1. Build each artboard at local `(0, 0)` inside a temporary document of target size.
@@ -54,19 +85,17 @@ A+ modules, web heroes, or print OOH ratios.
      grid coordinate, and purge `HISTORYCACHES` regularly.
 - **Full-Bleed Transparent Overlay Fix:** Place same-size transparent overlays (glows, grain,
   rings, scrims) via ActionManager `Plc ` (`Qcsa`) with **NO `resize()` and NO `translate()`**.
-- **Editable Standards:** Keep all copy as live `TextLayer`s, products/packshots as embedded
-  Smart Objects, and vector panels/rules as `SOLIDFILL` shape layers.
 - **Feed & Campaign Context Views:** Always preview social assets inside a 3-up grid view
   (plus slide strip for carousels, keeping badges clear of index text) before finalizing.
 
-## 4. Human-Style Natural PSD Layer Cleanup Protocol
-When delivering editable PSDs to teams, clients, or hiring managers who prefer clean,
-casual human-organized files (no robotic prefixes/underscores):
+## 4. Natural Human-Style Layer Naming (Default Standard & Cleanup Protocol)
+Keep **every** delivered `.psd` clean and designer-friendly by default (no robotic numbered
+folders, zero underscores on non-artboard layers/groups):
 1. **Back up originals** first + export `before_<name>.png` composite snapshot.
 2. **Keep artboard names intact** unless told otherwise.
-3. Flatten numbered/underscore folders recursively inside-out using
+3. Flatten robotic numbered folders recursively inside-out using
    `kids[k].move(group, ElementPlacement.PLACEBEFORE)` so exact z-order never shifts.
-4. Retain only practical plain-English groups where helpful (e.g., `Cards`, `Grid`, `Dots`,
+4. Retain only practical plain-English groups where helpful (`Cards`, `Grid`, `Dots`,
    `Packshot`, `Copy`). For grouped items like `Dots`, move children in **reverse order**
    using `ElementPlacement.INSIDE`.
 5. Strip **all underscores (`_`)** from non-artboard layers/groups:

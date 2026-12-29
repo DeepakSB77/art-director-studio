@@ -22,7 +22,12 @@ Turn *any* brief into researched positioning, packaging dielines (`.ai`/`.pdf`),
 
 Most AI design prompts produce generic dark-mode tech mockups, recycled fonts, AI-smoothed skin, and unprintable layouts.
 
-**Art Director Studio** fixes that with **Rule #0 — Zero Style Carryover**: every palette, typeface, lighting rig, substrate, packaging form factor, photography mood, and video tempo is derived **fresh from your active brand, category, price tier, and brief** — whether you're launching:
+**Art Director Studio** fixes that with **three non-negotiable rules**:
+- **Zero Style Carryover:** Every palette, typeface, lighting rig, substrate, form factor, photo mood, and video tempo is derived **fresh from your active brand, category, price tier, and brief**.
+- **Free-Form Intake + Proactive Senior AD Leadership:** Drop messy notes, a single reference image, a sketch, a URL, or a formal `brief.json` — never wait on a rigid form. The agent critiques flaws honestly and always pitches stronger **"AD Recommended"** ideas instead of passively copying references.
+- **100% Layer-by-Layer Editable `.ai` & `.psd`:** No flattened master shortcuts — live editable text, embedded Smart Objects, separated shadows/glows/FX, locked named spot/dieline overprint plates, and clean natural human-style PSD layer naming (zero underscores, default text-content names, simple groups like `Cards`, `Grid`, `Dots`).
+
+Built for **any industry**:
 
 - **Consumer Tech / Hardware** (rigid boxes, gatefolds, metal rim-lit 3D renders)
 - **FMCG / Food & Beverage** (stand-up pouches, cartons, jars, warm daylight appetite lighting)
