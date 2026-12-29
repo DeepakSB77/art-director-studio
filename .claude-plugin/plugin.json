@@ -1,0 +1,25 @@
+{
+  "name": "art-director-studio",
+  "version": "1.0.0",
+  "description": "Brand-agnostic Senior Art Director skills & autonomous design orchestrator agent for end-to-end research, packaging (.ai/.pdf), campaigns (.psd), 3D lighting, and Blender unboxing demo videos.",
+  "author": {
+    "name": "Deepak S Bhadgaonkar",
+    "url": "https://github.com/DeepakSB77"
+  },
+  "homepage": "https://github.com/DeepakSB77/art-director-studio",
+  "repository": "https://github.com/DeepakSB77/art-director-studio",
+  "license": "MIT",
+  "keywords": [
+    "art-direction",
+    "design",
+    "packaging",
+    "branding",
+    "illustrator",
+    "photoshop",
+    "blender",
+    "ai-agents",
+    "skills"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/"
+}

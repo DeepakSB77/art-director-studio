@@ -1,0 +1,49 @@
+name: Validate Art Director Studio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate JSON manifests & schemas
+        run: |
+          python -c "
+          import json
+          from pathlib import Path
+          for p in sorted(Path('.').rglob('*.json')):
+              json.loads(p.read_text(encoding='utf-8'))
+              print('OK JSON:', p)
+          "
+      - name: Validate SKILL.md & agent frontmatter, links, and brand neutrality
+        run: |
+          python -c "
+          import re
+          from pathlib import Path
+          banned = re.compile(r'\b(brave|hark|navabrava|parallax|gunmetal|earbud|pebble buds)\b', re.I)
+          mds = sorted(Path('skills').rglob('SKILL.md')) + sorted(Path('agents').glob('*.md'))
+          for md in mds:
+              txt = md.read_text(encoding='utf-8')
+              assert txt.startswith('---') and 'name:' in txt and 'description:' in txt, f'Bad frontmatter: {md}'
+              for rel in re.findall(r'\]\((\.\.?/[^)#]+)\)', txt):
+                  target = (md.parent / rel).resolve()
+                  assert target.exists(), f'Broken link in {md}: {rel}'
+              print('OK MD:', md)
+          for md in list(Path('skills').rglob('*.md')) + list(Path('agents').glob('*.md')):
+              hits = banned.findall(md.read_text(encoding='utf-8'))
+              assert not hits, f'Brand leakage in {md}: {hits}'
+          print('OK BRAND NEUTRALITY: 0 leaks')
+          "
+      - name: Syntax-check & smoke-test Python scripts
+        run: |
+          python -m py_compile cli/scaffold_brief.py skills/art-director-studio/scripts/*.py
+          python cli/scaffold_brief.py --from-json examples/brief.sample.json --out /tmp/ads_smoke
+          test -f /tmp/ads_smoke/00_Brief_And_Research/BRIEF.md
+          echo "OK SCAFFOLD SMOKE TEST"

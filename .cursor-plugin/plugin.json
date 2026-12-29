@@ -1,0 +1,12 @@
+{
+  "name": "art-director-studio",
+  "displayName": "Art Director Studio",
+  "description": "Brand-agnostic Senior Art Director skills & autonomous design orchestrator for research, packaging (.ai/.pdf), campaigns (.psd), 3D lighting, and Blender unboxing demo videos.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Deepak S Bhadgaonkar",
+    "url": "https://github.com/DeepakSB77"
+  },
+  "skills": "./skills/",
+  "agents": "./agents/"
+}

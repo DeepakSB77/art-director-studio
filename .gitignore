@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+scratch/
+.venv/
+node_modules/
+*.log

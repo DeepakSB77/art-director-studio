@@ -1,0 +1,18 @@
+{
+  "name": "art-director-studio",
+  "displayName": "Art Director Studio",
+  "version": "1.0.0",
+  "description": "Brand-agnostic Senior Art Director skill pack & autonomous design agent — research, positioning, packaging (.ai/.pdf), campaigns (.psd), 3D lighting, editorial photoshoots & Blender unboxing demo videos.",
+  "author": {
+    "name": "Deepak S Bhadgaonkar",
+    "url": "https://github.com/DeepakSB77"
+  },
+  "homepage": "https://github.com/DeepakSB77/art-director-studio",
+  "repository": "https://github.com/DeepakSB77/art-director-studio",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Start a new end-to-end brand packaging and launch campaign from my brief",
+    "Research this brand, map competitors, and propose 3 distinct packaging and social directions",
+    "Build a 3D Blender unboxing demo video and run production QA checks on my files"
+  ]
+}

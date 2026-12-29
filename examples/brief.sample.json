@@ -1,0 +1,42 @@
+{
+  "project_name": "Kaveri_Roasters_Monsoon_Blend",
+  "brand_name": "Kaveri Roasters (Chikmagalur Coffee Co., Bengaluru)",
+  "category": "fmcg-food-beverage",
+  "product_name": "Monsoon Malabar Whole Bean — 250g Reserve",
+  "hero_differentiator": "Small-batch coastal monsoon-aged Arabica roasted within 48 hours of dispatch",
+  "price_tier": "INR 699 specialty masstige",
+  "target_audience": "Urban Indian home-brewers (24–38) upgrading from instant coffee to pour-over and moka pot rituals",
+  "positioning_anchor": "Slow rain, sharp cup.",
+  "sales_channels": ["D2C website", "Amazon India", "Specialty cafes", "Modern retail"],
+  "deliverables": [
+    "packaging",
+    "social-carousel",
+    "performance-ads",
+    "3d-turntable-video"
+  ],
+  "packaging_form_factor": "stand-up-pouch",
+  "aspect_ratios": ["4:5", "1:1", "16:9"],
+  "existing_assets": {
+    "website": "https://example.com",
+    "social_urls": [],
+    "brand_colors": [],
+    "fonts": [],
+    "product_files": [],
+    "notes": "Explore fresh tactile paper + bold shelf contrast rather than generic brown kraft."
+  },
+  "regulatory_region": "India Legal Metrology + FSSAI",
+  "mandatory_copy": [
+    "NET WT: 250g",
+    "MRP (Incl. of all taxes): INR 699",
+    "100% Arabica Whole Bean",
+    "Veg mark + FSSAI license placeholder"
+  ],
+  "cliches_to_kill": [
+    "Muddy brown kraft bag with generic coffee-bean silhouette",
+    "Overused cursive vintage cafe badges",
+    "Floating AI coffee splashes on black void",
+    "Fake grinning stock-photo baristas"
+  ],
+  "priority_hero": "250g Reserve stand-up pouch dieline + 3-slide origin carousel",
+  "deadline": "5 days"
+}

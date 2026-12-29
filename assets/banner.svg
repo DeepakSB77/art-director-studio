@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Art Director Studio banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="100%" stop-color="#11192E"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#60A5FA"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="340" rx="24" fill="url(#bg)"/>
+  <g opacity="0.14" stroke="#94A3B8" stroke-width="1">
+    <line x1="0" y1="85" x2="1200" y2="85"/>
+    <line x1="0" y1="170" x2="1200" y2="170"/>
+    <line x1="0" y1="255" x2="1200" y2="255"/>
+    <line x1="160" y1="0" x2="160" y2="340"/>
+    <line x1="940" y1="0" x2="940" y2="340"/>
+  </g>
+  <rect x="0" y="0" width="1200" height="6" fill="url(#accent)"/>
+  <g transform="translate(82,88)">
+    <rect x="0" y="0" width="112" height="112" rx="24" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+    <rect x="16" y="16" width="80" height="80" rx="10" fill="none" stroke="#F8FAFC" stroke-width="5"/>
+    <path d="M56 29 L82 81 H70 L64 68 H48 L42 81 H30 L56 29 Z M56 47 L51 59 H61 L56 47 Z" fill="#F8FAFC"/>
+    <circle cx="82" cy="31" r="8" fill="#3B82F6"/>
+  </g>
+  <text x="232" y="128" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="3.5">MULTI-AGENT DESIGN ORCHESTRATOR · V1.0</text>
+  <text x="232" y="190" fill="#F8FAFC" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1">ART DIRECTOR STUDIO</text>
+  <text x="232" y="232" fill="#CBD5E1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="21" font-weight="400">Brand-agnostic end-to-end research, packaging (.ai/.pdf), campaigns (.psd),</text>
+  <text x="232" y="262" fill="#CBD5E1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="21" font-weight="400">3D lighting, editorial photoshoots &amp; Blender unboxing demo videos.</text>
+  <g transform="translate(972,110)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#94A3B8">
+    <text x="0" y="0" fill="#60A5FA" font-weight="700">6 SKILLS</text>
+    <text x="0" y="26">art-director-studio</text>
+    <text x="0" y="48">ad-brief · ad-research</text>
+    <text x="0" y="70">ad-packaging · ad-campaign</text>
+    <text x="0" y="92">ad-demo-video</text>
+    <text x="0" y="126" fill="#60A5FA" font-weight="700">3 AGENTS</text>
+    <text x="0" y="152">orchestrator · researcher · qa</text>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "art-director-studio",
+  "description": "Brand-agnostic Senior Art Director skills & autonomous design agent for AI coding and design tools.",
+  "owner": {
+    "name": "Deepak S Bhadgaonkar",
+    "url": "https://github.com/DeepakSB77"
+  },
+  "plugins": [
+    {
+      "name": "art-director-studio",
+      "description": "End-to-end brand research, packaging (.ai/.pdf), social campaigns (.psd), 3D lighting & Blender unboxing demo videos.",
+      "source": "./",
+      "category": "design"
+    }
+  ]
+}
