@@ -18,9 +18,10 @@ not habit:
 - High-gloss/foil/varnish fronts require **anti-scuff OPP lamination or protective varnish**
   in shipping; keep **barcodes, QR codes, and small legal text** on a high-contrast matte
   panel with clean quiet zones (`>= 3 mm`) for guaranteed retail scanning.
-- **Optional Kinetic Moiré Sleeve Math** *(when interactive motion fits the brief)*:
-  `0.30 mm` clear PET, barrier pitch `P = 2.40 mm`, clear slit `0.48 mm` (20%), opaque
-  barrier `1.92 mm` (80%), 5 interlaced phases — kept **modular** so mass retail can drop it.
+- **Modular Add-Ons:** Keep collector/limited-edition sleeves or interactive add-ons
+  structurally independent so mass retail SKUs can drop them to hit unit-cost targets
+  (for an optional kinetic barrier-grid sleeve reference, see
+  `examples/modular-moire-sleeve-note.md` in the repository root).
 
 ## 2. Native Adobe Illustrator (`.ai` / `.pdf`) — Layer-by-Layer Editable Stack
 
@@ -65,10 +66,9 @@ A+ modules, web heroes, or print OOH ratios.
 
 ```text
 TOP ──► Header / Footer / Brand      (Live TextLayers at default text-content name, Smart Object Logo)
-        Dots                         (Simple group for carousel dots: Ellipse 1..N)
         Hero Copy                    (Live editable TextLayers — named by their actual text content,
                                       NO robotic "Headline"/"Subhead" labels, NO underscores)
-        Cards / Grid                 (Simple plain-English group when UI cards or bento grids exist:
+        Callouts / Badges / Grid     (Simple plain-English group when UI callouts, specs, or grids exist:
                                       live TextLayers + Smart Object icons + editable SOLIDFILL rects)
         Product                      (Separate embedded Smart Objects: Product, Product left, Product right)
         Shadows & Reflection         (Separate soft shadow & floor reflection layers under product)
@@ -95,8 +95,8 @@ folders, zero underscores on non-artboard layers/groups):
 2. **Keep artboard names intact** unless told otherwise.
 3. Flatten robotic numbered folders recursively inside-out using
    `kids[k].move(group, ElementPlacement.PLACEBEFORE)` so exact z-order never shifts.
-4. Retain only practical plain-English groups where helpful (`Cards`, `Grid`, `Dots`,
-   `Packshot`, `Copy`). For grouped items like `Dots`, move children in **reverse order**
+4. Retain only practical plain-English groups where helpful (`Copy`, `Product`, `Callouts`,
+   `Badges`, `Grid`, `Nav`). When grouping repeated elements, move children in **reverse order**
    using `ElementPlacement.INSIDE`.
 5. Strip **all underscores (`_`)** from non-artboard layers/groups:
    - `TEXT` → default Photoshop naming (actual text content, single-spaced, max 48 chars).

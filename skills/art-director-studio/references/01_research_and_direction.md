@@ -36,7 +36,7 @@ List **5–7 category clichés to consciously kill** tailored to that industry:
   Packaging of the World, Behance/Awwwards, Dieline, retailer shelf views).
 - **Archive cleanly** in `01_References_Archive/`:
   `01_brand_audit/`, `02_packaging_references/`, `03_social_references/`,
-  `04_sku_or_colorways/`, `05_final_showcases/`.
+  `04_sku_variants/`, `05_final_showcases/`.
 - Annotate each reference with **Principle Extracted** (structure, pacing, lighting,
   material contrast, hierarchy) + **Live URL** — never "copy this look."
 

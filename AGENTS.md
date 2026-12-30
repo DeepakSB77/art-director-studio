@@ -8,7 +8,7 @@ This repository ships a brand-agnostic Senior Art Director skill pack and autono
 - **Production QA Subagent:** `agents/production-qa.md`
 - **Master Pipeline Skill:** `skills/art-director-studio/SKILL.md`
 - **Modular Phase Skills:** `skills/ad-brief`, `skills/ad-research`, `skills/ad-packaging`, `skills/ad-campaign`, `skills/ad-demo-video`
-- **Brief Scaffolder CLI:** `cli/scaffold_brief.py`
+- **Brief Scaffolder CLI:** `skills/ad-brief/scripts/scaffold_brief.py` (thin repo wrapper at `cli/scaffold_brief.py`)
 
 ## Non-Negotiable Rules
 1. **Rule #0 — Zero Style Carryover:** Never reuse a previous brand's colors, dark theme, metallic foils, typography, or box structure. Derive everything fresh from the active brief.

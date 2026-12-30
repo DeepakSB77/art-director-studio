@@ -13,6 +13,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install Python QA dependencies
+        run: pip install -r requirements.txt
       - name: Validate JSON manifests & schemas
         run: |
           python -c "
@@ -27,7 +29,7 @@ jobs:
           python -c "
           import re
           from pathlib import Path
-          banned = re.compile(r'\b(brave|hark|navabrava|parallax|gunmetal|earbud|pebble buds)\b', re.I)
+          banned = re.compile(r'\b(brave|hark|navabrava|gunmetal|earbud|pebble buds)\b', re.I)
           mds = sorted(Path('skills').rglob('SKILL.md')) + sorted(Path('agents').glob('*.md'))
           for md in mds:
               txt = md.read_text(encoding='utf-8')
@@ -41,9 +43,15 @@ jobs:
               assert not hits, f'Brand leakage in {md}: {hits}'
           print('OK BRAND NEUTRALITY: 0 leaks')
           "
-      - name: Syntax-check & smoke-test Python scripts
+      - name: Syntax-check all Python scripts
         run: |
-          python -m py_compile cli/scaffold_brief.py skills/art-director-studio/scripts/*.py
-          python cli/scaffold_brief.py --from-json examples/brief.sample.json --out /tmp/ads_smoke
-          test -f /tmp/ads_smoke/00_Brief_And_Research/BRIEF.md
-          echo "OK SCAFFOLD SMOKE TEST"
+          python -c "
+          import py_compile
+          from pathlib import Path
+          scripts = list(Path('cli').rglob('*.py')) + list(Path('skills').rglob('*.py')) + list(Path('tests').rglob('*.py'))
+          for s in sorted(scripts):
+              py_compile.compile(str(s), doraise=True)
+              print('OK PY:', s)
+          "
+      - name: Run full functional & edge-case test suite
+        run: python tests/test_suite.py

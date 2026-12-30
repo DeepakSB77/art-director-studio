@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Art Director Studio Brief Intake",
+  "description": "Structured 12-point brand-agnostic creative brief for art-director-agent and cli/scaffold_brief.py.",
+  "type": "object",
+  "required": ["project_name", "brand_name", "category", "product_name", "deliverables"],
+  "properties": {
+    "project_name": {
+      "type": "string",
+      "description": "Filesystem-safe folder name for the project workspace."
+    },
+    "brand_name": {
+      "type": "string",
+      "description": "Exact brand and legal entity name (include city/region to avoid homonyms)."
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "consumer-tech",
+        "fmcg-food-beverage",
+        "beauty-skincare-wellness",
+        "fashion-lifestyle",
+        "health-supplements",
+        "b2b-saas-industrial",
+        "other"
+      ],
+      "description": "Industry category used to pick lighting, form-factor, cliché, and regulatory rules."
+    },
+    "product_name": {
+      "type": "string",
+      "description": "Product, collection, or campaign hero name."
+    },
+    "hero_differentiator": {
+      "type": "string",
+      "description": "Single strongest reason this product wins over competitors."
+    },
+    "price_tier": {
+      "type": "string",
+      "description": "Price point and positioning tier (e.g. 'INR 799 masstige', 'USD 140 luxury')."
+    },
+    "target_audience": {
+      "type": "string",
+      "description": "Primary buyer, context, and pain point or emotional desire."
+    },
+    "positioning_anchor": {
+      "type": "string",
+      "description": "Optional 1-line positioning anchor uniting packaging and campaign."
+    },
+    "sales_channels": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Where the product sells (e.g. D2C website, Amazon, Flipkart, modern retail, press kits)."
+    },
+    "deliverables": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Requested outputs (e.g. packaging, social-carousel, performance-ads, photoshoot, 3d-unboxing-video, web-launch-video)."
+    },
+    "packaging_form_factor": {
+      "type": "string",
+      "description": "Optional form factor (folding-carton, rigid-gatefold, stand-up-pouch, bottle-wrap, mailer, sleeve)."
+    },
+    "aspect_ratios": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Target aspect ratios (e.g. 4:5, 1:1, 9:16, 16:9)."
+    },
+    "existing_assets": {
+      "type": "object",
+      "properties": {
+        "website": { "type": "string" },
+        "social_urls": { "type": "array", "items": { "type": "string" } },
+        "brand_colors": { "type": "array", "items": { "type": "string" } },
+        "fonts": { "type": "array", "items": { "type": "string" } },
+        "product_files": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "string" }
+      }
+    },
+    "regulatory_region": {
+      "type": "string",
+      "description": "Compliance jurisdiction (e.g. India Legal Metrology + FSSAI, EU Cosmetics, US FDA)."
+    },
+    "mandatory_copy": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Required claims, MRP, specs, taglines, QR URLs, or legal lines."
+    },
+    "cliches_to_kill": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Category tropes explicitly forbidden on this project."
+    },
+    "priority_hero": {
+      "type": "string",
+      "description": "Which 1–2 flagship pieces deserve the deepest craft first."
+    },
+    "deadline": {
+      "type": "string",
+      "description": "Target turnaround or submission date."
+    }
+  }
+}

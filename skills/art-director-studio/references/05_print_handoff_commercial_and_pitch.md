@@ -7,7 +7,7 @@ stay instant to locate:
 ```text
 <Project_Name>/
 ├── 00_Brief_And_Research/      # Brief PDF, brand audit notes, live URLs, moodboard PNG
-├── 01_References_Archive/      # 01_brand_audit, 02_packaging, 03_social, 04_sku_variants
+├── 01_References_Archive/      # 01_brand_audit, 02_packaging_references, 03_social_references, 04_sku_variants, 05_final_showcases
 ├── 02_3D_And_Photos/           # .blend files, turnaround PNGs, packshots, raw lifestyle plates
 ├── 03_Packaging/               # One subfolder per concept/SKU (.ai master, press .pdf, mockups)
 │   └── Demo_Videos/            # H.264 .mp4 demos + combined showreel + verification sheet
@@ -51,8 +51,12 @@ Complete this intake **before Phase 1** on any new brand or campaign:
 
 ### Regulatory Fields by Category (Verify Local Law Before Press)
 - **All Packaged Goods (India Legal Metrology Baseline):** Generic/common product name,
-  Net Qty/Weight/Volume, **MRP (Incl. of all taxes)**, Manufacturer/Packer/Importer name &
-  full address + pincode, Mfg/Pack/Import month & year, Consumer Care phone/email.
+  Net Qty/Weight/Volume, **MRP (Incl. of all taxes)**, **Unit Sale Price** (`₹ per g / kg / ml / L / unit`,
+  per India Legal Metrology (Packaged Commodities) Amendment Rules:
+  https://pib.gov.in/PressReleasePage.aspx?PRID=1770064), **Country of Origin** (mandatory
+  for all imported packaged goods across *every* category, not only fashion),
+  Manufacturer/Packer/Importer name & full address + pincode, Mfg/Pack/Import month & year,
+  Consumer Care phone/email.
 - **FMCG / Food & Beverage:** FSSAI license & logo, Veg/Non-Veg mark, Nutrition Facts table,
   Ingredients list with bold Allergens, Batch/Lot #, Best Before / Use By, storage notes.
 - **Beauty / Skincare / Personal Care / Ayurveda:** Full INCI ingredient list, Batch/Mfg/Exp
@@ -60,7 +64,7 @@ Complete this intake **before Phase 1** on any new brand or campaign:
 - **Consumer Electronics / Hardware:** `BIS`/`ISI`, `CE`, `RoHS`, WEEE e-waste symbol,
   input/output voltage & battery safety ratings.
 - **Fashion / Apparel / Accessories:** Fabric composition, size/fit chart, wash/care symbols,
-  country of origin, MRP hangtag compliance.
+  MRP hangtag compliance (plus Country of Origin per the universal baseline above).
 
 ## 4. Commercial Scaling (Brand System → Conversion Channels)
 Keep the **brand skeleton** consistent (palette discipline, product silhouette, typography
